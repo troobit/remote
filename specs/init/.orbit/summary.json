@@ -1,0 +1,15 @@
+{
+  "started_at": "2026-01-22T03:01:40.815299+11:00",
+  "status": "running",
+  "phases_completed": 0,
+  "total_cost_usd": 0,
+  "total_duration_ms": 0,
+  "sessions": [],
+  "current_phase": {
+    "phase": 1,
+    "session_id": "eeaad12e-79d1-48e5-8d21-f157e97f174d",
+    "started_at": "2026-01-22T03:01:40.862781+11:00"
+  },
+  "run_number": 1,
+  "branch_name": "main"
+}

@@ -10,44 +10,44 @@ references:
 
 ## Infrastructure Setup
 
-- [ ] 1. Install Homebrew OpenSSH with FIDO2 support
+- [x] 1. Install Homebrew OpenSSH with FIDO2 support
   - macOS bundled OpenSSH has FIDO2 disabled via --disable-security-key flag
   - Install via: brew install openssh
   - Requires OpenSSH 8.2+ for FIDO2 (8.3+ recommended for verify-required)
 
-- [ ] 2. Configure PATH to prioritize Homebrew OpenSSH
+- [x] 2. Configure PATH to prioritize Homebrew OpenSSH
   - Add to ~/.zshrc: export PATH=/opt/homebrew/bin:$PATH (Apple Silicon) or /usr/local/bin (Intel)
   - Verify with: which ssh (should show Homebrew path)
   - Verify version: ssh -V (should show 8.2+)
 
-- [ ] 3. Enable Remote Login in macOS System Settings
+- [x] 3. Enable Remote Login in macOS System Settings
   - System Settings > General > Sharing > Remote Login
   - Enable for specific users only (not All users)
   - Note the computer name for local network access
 
-- [ ] 4. Configure macOS firewall for SSH access
+- [x] 4. Configure macOS firewall for SSH access
   - System Settings > Network > Firewall
   - Ensure SSH (port 22) is allowed through firewall
   - Consider using non-standard port (e.g. 2222) for reduced attack surface
 
-- [ ] 5. Install libfido2 library for hardware key support
+- [x] 5. Install libfido2 library for hardware key support
   - Install via: brew install libfido2
   - Required for FIDO2 hardware key operations
   - Includes fido2-token utility for key management
 
 ## YubiKey FIDO2 Authentication
 
-- [ ] 6. Verify YubiKey 5 Series hardware compatibility
+- [x] 6. Verify YubiKey 5 Series hardware compatibility
   - YubiKey 5 Series or newer required for FIDO2 SSH
   - YubiKey 4 does NOT support FIDO2
   - Use fido2-token -L to list connected devices
 
-- [ ] 7. Set FIDO2 PIN on YubiKey using YubiKey Manager
+- [x] 7. Set FIDO2 PIN on YubiKey using YubiKey Manager
   - Install YubiKey Manager: brew install --cask yubico-yubikey-manager
   - Set strong PIN (can be full passphrase up to 63 characters)
   - PIN is only defense against stolen key - make it strong
 
-- [ ] 8. Generate primary ed25519-sk SSH key with resident storage
+- [-] 8. Generate primary ed25519-sk SSH key with resident storage
   - Command: ssh-keygen -t ed25519-sk -O resident -O verify-required -C 'ronan@mac-remote'
   - resident stores key on YubiKey for portability
   - verify-required enforces PIN on each use
