@@ -1,15 +1,39 @@
 {
   "started_at": "2026-01-22T03:01:40.815299+11:00",
+  "completed_at": "2026-01-22T13:32:24.01078+11:00",
   "status": "running",
-  "phases_completed": 0,
-  "total_cost_usd": 0,
-  "total_duration_ms": 0,
-  "sessions": [],
+  "phases_completed": 2,
+  "total_cost_usd": 0.9765139999999999,
+  "total_duration_ms": 248770,
+  "sessions": [
+    {
+      "phase": 1,
+      "session_id": "eeaad12e-79d1-48e5-8d21-f157e97f174d",
+      "duration_ms": 248770,
+      "cost_usd": 0.9765139999999999,
+      "num_turns": 43,
+      "started_at": "2026-01-22T03:01:40.862709+11:00",
+      "ended_at": "2026-01-22T03:05:53.818227+11:00",
+      "run_number": 1
+    },
+    {
+      "phase": 2,
+      "session_id": "",
+      "duration_ms": 0,
+      "cost_usd": 0,
+      "num_turns": 0,
+      "started_at": "2026-01-22T03:05:53.862788+11:00",
+      "ended_at": "2026-01-22T13:32:24.004552+11:00",
+      "is_error": true,
+      "run_number": 1
+    }
+  ],
+  "error": "unknown error: exit code 1",
   "current_phase": {
-    "phase": 1,
-    "session_id": "eeaad12e-79d1-48e5-8d21-f157e97f174d",
-    "started_at": "2026-01-22T03:01:40.862781+11:00"
+    "phase": 2,
+    "session_id": "e6abbe0a-fa66-4bbc-b546-f409d143e763",
+    "started_at": "2026-01-22T03:05:53.862858+11:00"
   },
-  "run_number": 1,
+  "run_number": 2,
   "branch_name": "main"
 }
