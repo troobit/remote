@@ -121,7 +121,7 @@ references:
 
 ## Remote Access Configuration
 
-- [ ] 22. Configure router port forwarding for SSH (if external access needed)
+- [x] 22. Configure router port forwarding for SSH (if external access needed)
   - Forward external port (22 or custom) to Mac internal IP
   - Consider using non-standard external port (e.g. 2222)
   - Set static DHCP reservation for Mac to prevent IP changes
