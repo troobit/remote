@@ -74,47 +74,47 @@ references:
 
 ## SSH Server Hardening
 
-- [ ] 13. Backup existing sshd_config
+- [x] 13. Backup existing sshd_config
   - sudo cp /etc/ssh/sshd_config /etc/ssh/sshd_config.backup
   - Include timestamp in backup filename for reference
   - Store copy in safe location outside /etc/ssh/
 
-- [ ] 14. Disable password authentication completely
+- [x] 14. Disable password authentication completely
   - Set PasswordAuthentication no
   - Set ChallengeResponseAuthentication no
   - Ensures ONLY YubiKey auth works - no fallback
 
-- [ ] 15. Disable keyboard-interactive authentication
+- [x] 15. Disable keyboard-interactive authentication
   - Set KbdInteractiveAuthentication no
   - Prevents PAM-based password prompts
   - Required for YubiKey-only enforcement
 
-- [ ] 16. Configure PubkeyAuthOptions to require verify-required
+- [x] 16. Configure PubkeyAuthOptions to require verify-required
   - Set PubkeyAuthOptions verify-required (OpenSSH 8.4+)
   - Forces FIDO2 user verification on server side
   - Double-enforces PIN requirement beyond client config
 
-- [ ] 17. Disable root login via SSH
+- [x] 17. Disable root login via SSH
   - Set PermitRootLogin no
   - Root access via sudo after regular user login
   - Reduces attack surface significantly
 
-- [ ] 18. Restrict SSH to specific user accounts
+- [x] 18. Restrict SSH to specific user accounts
   - Set AllowUsers ronan (or specific usernames)
   - Denies all other system users SSH access
   - Consider AllowGroups ssh-users for group-based control
 
-- [ ] 19. Disable SSH agent forwarding
+- [x] 19. Disable SSH agent forwarding
   - Set AllowAgentForwarding no
   - Prevents key exposure to remote systems
   - Major security best practice per Yubico guidelines
 
-- [ ] 20. Configure connection timeouts and limits
+- [x] 20. Configure connection timeouts and limits
   - Set ClientAliveInterval 300 and ClientAliveCountMax 2
   - Set MaxAuthTries 3 to limit brute force attempts
   - Set LoginGraceTime 60 to limit connection hanging
 
-- [ ] 21. Restart SSH daemon and verify configuration
+- [x] 21. Restart SSH daemon and verify configuration
   - sudo launchctl stop com.openssh.sshd
   - sudo launchctl start com.openssh.sshd
   - Test config first: sudo sshd -t

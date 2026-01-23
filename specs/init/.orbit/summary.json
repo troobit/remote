@@ -2,9 +2,9 @@
   "started_at": "2026-01-22T03:01:40.815299+11:00",
   "completed_at": "2026-01-22T13:32:24.01078+11:00",
   "status": "running",
-  "phases_completed": 2,
-  "total_cost_usd": 0.9765139999999999,
-  "total_duration_ms": 248770,
+  "phases_completed": 3,
+  "total_cost_usd": 3.53109125,
+  "total_duration_ms": 761840,
   "sessions": [
     {
       "phase": 1,
@@ -26,13 +26,53 @@
       "ended_at": "2026-01-22T13:32:24.004552+11:00",
       "is_error": true,
       "run_number": 1
+    },
+    {
+      "phase": 2,
+      "session_id": "e6abbe0a-fa66-4bbc-b546-f409d143e763",
+      "duration_ms": 213555,
+      "cost_usd": 1.2977205,
+      "num_turns": 40,
+      "started_at": "2026-01-23T17:45:39.639559+11:00",
+      "ended_at": "2026-01-23T17:49:16.808598+11:00",
+      "run_number": 2
+    },
+    {
+      "phase": 3,
+      "session_id": "acadfab3-cd7f-4726-b5f9-d03e5bd50e2e",
+      "duration_ms": 107771,
+      "cost_usd": 0.46342149999999993,
+      "num_turns": 19,
+      "started_at": "2026-01-23T17:49:16.844651+11:00",
+      "ended_at": "2026-01-23T17:51:08.176482+11:00",
+      "run_number": 2
+    },
+    {
+      "phase": 3,
+      "session_id": "e7b25d67-4aeb-4390-ad38-95cdf9c3fc6e",
+      "duration_ms": 84717,
+      "cost_usd": 0.36737949999999997,
+      "num_turns": 17,
+      "started_at": "2026-01-23T17:51:08.20481+11:00",
+      "ended_at": "2026-01-23T17:52:35.732633+11:00",
+      "run_number": 2
+    },
+    {
+      "phase": 3,
+      "session_id": "d4a37383-11dd-4593-907b-856318b544d8",
+      "duration_ms": 107027,
+      "cost_usd": 0.42605575000000007,
+      "num_turns": 18,
+      "started_at": "2026-01-23T17:52:35.761455+11:00",
+      "ended_at": "2026-01-23T17:54:26.125068+11:00",
+      "run_number": 2
     }
   ],
   "error": "unknown error: exit code 1",
   "current_phase": {
-    "phase": 2,
-    "session_id": "e6abbe0a-fa66-4bbc-b546-f409d143e763",
-    "started_at": "2026-01-22T03:05:53.862858+11:00"
+    "phase": 3,
+    "session_id": "7bedd96e-2e5f-4ceb-87d9-27113e505977",
+    "started_at": "2026-01-23T17:54:26.153059+11:00"
   },
   "run_number": 2,
   "branch_name": "main"
