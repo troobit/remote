@@ -84,11 +84,11 @@ references:
 
 ## Shell Environment
 
-- [ ] 33. Confirm zsh as login shell
+- [x] 33. Confirm zsh as login shell
 
-- [ ] 34. Configure minimal shell environment
+- [x] 34. Configure minimal shell environment
 
-- [ ] 35. Configure terminal capabilities (resize, colour, editor)
+- [x] 35. Configure terminal capabilities (resize, colour, editor)
 
 ## Logging and Maintenance
 
