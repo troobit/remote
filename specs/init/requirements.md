@@ -10,11 +10,10 @@
 
 Build a complete remote access solution for macOS using YubiKey hardware authentication. Features:
 - SSH access secured exclusively with YubiKey FIDO2/ed25519-sk keys
-- Browser-based terminal access (Cloudflare Zero Trust or self-hosted WebSSH)
-- Mobile access via Termius with YubiKey NFC
+- Mobile access via Termius (or other free app, Android options) with YubiKey NFC
 - Full zsh/Oh My Zsh environment over SSH
 
-**Out of Scope:** Dynamic DNS setup (ISP IP changes too frequently)
+**Out of Scope:** Dynamic DNS setup
 
 ---
 
@@ -225,6 +224,8 @@ sudo nano /etc/ssh/sshd_config
 
 **Apply these settings:**
 
+NOTE THIS MAY REQUIRE ADJUSTMENT, as IT DOESN'T match current use. Use MCP services to validate.
+
 ```
 # Disable password authentication
 PasswordAuthentication no
@@ -342,22 +343,10 @@ Document:
 ### 📋 5.2 Create Connection Instructions
 
 For each access method:
-- Browser-based SSH
 - Mobile (Termius)
 - Native SSH client
-- Include screenshots/demos
 
 ---
-
-### 📋 5.3 Comprehensive Testing
-
-- [x] Primary YubiKey auth works
-- [ ] Backup YubiKey auth works
-- [ ] PIN verification enforces correctly
-- [ ] Password auth is fully disabled
-- [ ] Root login is blocked
-- [ ] All three access methods work (SSH, browser, mobile)
-- [ ] Connection persists after macOS sleep/wake
 
 ---
 
@@ -365,14 +354,52 @@ For each access method:
 
 ✅ **All criteria met when:**
 1. SSH access available only with YubiKey authentication
-2. No password fallback possible
-3. PIN required on each connection (verify-required working)
-4. Both primary and backup YubiKeys functional
-5. Browser and mobile access methods available
-6. Full shell environment with Oh My Zsh
-7. Documentation complete and tested
+2. PIN required on each connection (verify-required working)
+3. Full shell environment
+4. Documentation complete and tested
 
 ---
+
+## Design Constraints
+
+### Cost-Free Constraint
+This project prioritizes solutions that incur no ongoing costs. All components use:
+- Built-in macOS capabilities (Remote Login, firewall)
+- Open-source software (Homebrew OpenSSH, libfido2)
+- Free-tier services where external services are needed (e.g., Cloudflare Zero Trust free tier)
+
+Paid alternatives may offer convenience but are not required for full functionality.
+
+### SSH-First Approach
+SSH is the foundational protocol for all remote access. This means:
+- All remote connections route through SSH (port 22 or custom port)
+- No proprietary remote desktop protocols (VNC, RDP) as primary access
+- Browser and mobile access achieved via SSH tunnels or SSH-compatible clients
+- SSH provides the security boundary for all remote operations
+
+### Local Console Trust Assumption
+Physical access to the Mac console is considered trusted. This assumption enables:
+- Initial setup and key generation from local terminal
+- Recovery procedures that require physical presence
+- System administration tasks that bypass network authentication
+- The security model focuses on protecting remote access, not local access
+
+### Certificate-Based Authentication as Baseline
+Standard SSH key authentication (ed25519) with passphrase protection is the baseline security level:
+- Works with any SSH client without special hardware
+- Passphrase-protected private keys stored in ~/.ssh/
+- Public keys installed in ~/.ssh/authorized_keys
+- macOS Keychain can cache passphrases for convenience
+- Sufficient for most use cases; hardware tokens enhance but don't replace this
+
+### YubiKey/FIDO2 as Optional Enhancement
+Hardware security keys (YubiKey 5 series with FIDO2) provide enhanced authentication:
+- **Optional** – Not required for basic SSH access
+- Adds hardware-bound authentication (ed25519-sk keys)
+- Requires physical touch for each connection
+- PIN verification adds second factor
+- Resident keys enable portability across machines
+- Recommended for high-security requirements or when accessing from untrusted devices
 
 ## Notes & Constraints
 
