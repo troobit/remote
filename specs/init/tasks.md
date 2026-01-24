@@ -30,11 +30,11 @@ references:
 
 ## Certificate-Based SSH Authentication
 
-- [ ] 11. Generate ed25519 SSH keypair with strong passphrase
+- [x] 11. Generate ed25519 SSH keypair with strong passphrase
 
-- [ ] 12. Install public key on target Mac
+- [x] 12. Install public key on target Mac
 
-- [ ] 13. Set correct permissions (~/.ssh 700, authorized_keys 600)
+- [x] 13. Set correct permissions (~/.ssh 700, authorized_keys 600)
 
 ## YubiKey FIDO2 Authentication (Optional)
 
