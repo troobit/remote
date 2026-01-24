@@ -76,11 +76,11 @@ references:
 
 ## Mobile Access
 
-- [ ] 30. Install iOS SSH client (Termius or equivalent)
+- [x] 30. Install iOS SSH client (Termius or equivalent)
 
-- [ ] 31. Import certificate-based SSH key to device
+- [x] 31. Import certificate-based SSH key to device
 
-- [ ] 32. Enable YubiKey via NFC for resident key usage
+- [x] 32. Enable YubiKey via NFC for resident key usage
 
 ## Shell Environment
 
