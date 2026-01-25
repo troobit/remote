@@ -92,11 +92,11 @@ references:
 
 ## Logging and Maintenance
 
-- [ ] 36. Enable SSH logging (LogLevel VERBOSE)
+- [x] 36. Enable SSH logging (LogLevel VERBOSE)
 
-- [ ] 37. Document log locations
+- [x] 37. Document log locations
 
-- [ ] 38. Enable macOS automatic security updates
+- [x] 38. Enable macOS automatic security updates
 
 ## Documentation
 
