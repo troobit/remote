@@ -8,8 +8,7 @@ This project provides a complete setup guide for accessing your macOS machine re
 
 **What you get:**
 - SSH access from anywhere using YubiKey FIDO2/ed25519-sk keys
-- Dynamic DNS for consistent hostname regardless of IP changes
-- Browser-based terminal access via Cloudflare Zero Trust or self-hosted WebSSH
+- Browser-based terminal access via Cloudflare Zero Trust (recommended for dynamic IPs)
 - Mobile access using Termius with YubiKey NFC
 - Full zsh/Oh My Zsh shell environment over SSH
 
@@ -87,14 +86,21 @@ Restart the SSH daemon:
 sudo launchctl stop com.openssh.sshd && sudo launchctl start com.openssh.sshd
 ```
 
-## Dynamic DNS Setup
+## Remote Access Options
 
-For remote access outside your local network, configure Dynamic DNS:
+For remote access outside your local network:
 
-1. Register with [DuckDNS](https://www.duckdns.org) (free, privacy-focused)
-2. Create an update script at `~/bin/update-ddns.sh`
-3. Schedule via launchd to run every 5 minutes
-4. Configure router port forwarding (port 22 or custom)
+**Option A: Direct Port Forwarding** (requires static or manually tracked IP)
+- Configure router port forwarding (port 22 or custom port 2222)
+- See `docs/router-port-forwarding.md` for detailed steps
+
+**Option B: Cloudflare Zero Trust Tunnel** (recommended for dynamic IPs)
+- No port forwarding required
+- Automatic HTTPS
+- Works with YubiKey via WebAuthn
+- See `docs/web-terminal-evaluation.md` for setup
+
+> **Note:** Dynamic DNS is out of scope for this project due to frequent ISP IP changes.
 
 ## Access Methods
 
@@ -104,20 +110,32 @@ For remote access outside your local network, configure Dynamic DNS:
 | Mobile SSH | Termius | NFC tap |
 | Browser | Cloudflare Zero Trust | WebAuthn |
 
+## Documentation
+
+| Document | Description |
+|----------|-------------|
+| [Setup Guide](docs/setup-guide.md) | Step-by-step installation and configuration |
+| [Security Model](docs/security-model.md) | Threat model and security architecture |
+| [Operational Notes](docs/operational-notes.md) | Key rotation, device management, troubleshooting |
+| [Mobile Access](docs/mobile-access.md) | iOS/Termius with YubiKey NFC |
+| [SSH Logging](docs/ssh-logging.md) | Log locations and monitoring |
+| [Router Port Forwarding](docs/router-port-forwarding.md) | External access configuration |
+| [Web Terminal Evaluation](docs/web-terminal-evaluation.md) | Cloudflare Zero Trust setup |
+
 ## Project Structure
 
 ```
-specs/
-└── init/
+docs/                      # Complete documentation
+scripts/                   # Hardening and setup scripts
+specs/init/
     ├── requirements.md    # Project requirements
-    └── tasks.md           # Implementation checklist with references
+    └── tasks.md           # Implementation checklist
 ```
 
 ## References
 
 - [Securing SSH with FIDO2](https://developers.yubico.com/SSH/Securing_SSH_with_FIDO2.html) - Yubico official guide
 - [YubiKey Guide](https://github.com/drduh/YubiKey-Guide) - Comprehensive setup reference
-- [DuckDNS](https://www.duckdns.org/spec.jsp) - Free dynamic DNS service
 - [Termius FIDO2 Support](https://termius.com/blog/using-fido2-with-ssh) - Mobile SSH client
 - [Cloudflare SSH Tunnels](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/use-cases/ssh/) - Browser-based access
 
