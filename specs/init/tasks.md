@@ -100,8 +100,8 @@ references:
 
 ## Documentation
 
-- [ ] 39. Create primary setup documentation
+- [x] 39. Create primary setup documentation
 
-- [ ] 40. Create security model documentation
+- [x] 40. Create security model documentation
 
-- [ ] 41. Create operational notes (key rotation, new devices, decommissioning)
+- [x] 41. Create operational notes (key rotation, new devices, decommissioning)

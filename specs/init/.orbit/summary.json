@@ -1,10 +1,10 @@
 {
   "started_at": "2026-01-22T03:01:40.815299+11:00",
-  "completed_at": "2026-01-22T13:32:24.01078+11:00",
+  "completed_at": "2026-01-25T13:15:47.781617+11:00",
   "status": "running",
-  "phases_completed": 7,
+  "phases_completed": 9,
   "total_cost_usd": 7.092792749999999,
-  "total_duration_ms": 1593094,
+  "total_duration_ms": 30912736,
   "sessions": [
     {
       "phase": 1,
@@ -116,14 +116,36 @@
       "started_at": "2026-01-25T04:54:05.58362+11:00",
       "ended_at": "2026-01-25T04:57:04.859498+11:00",
       "run_number": 3
+    },
+    {
+      "phase": 8,
+      "session_id": "",
+      "duration_ms": 28034310,
+      "cost_usd": 0,
+      "num_turns": 0,
+      "started_at": "2026-01-25T04:57:04.890343+11:00",
+      "ended_at": "2026-01-25T12:44:20.04196+11:00",
+      "is_error": true,
+      "run_number": 3
+    },
+    {
+      "phase": 9,
+      "session_id": "",
+      "duration_ms": 1285332,
+      "cost_usd": 0,
+      "num_turns": 0,
+      "started_at": "2026-01-25T12:44:29.802472+11:00",
+      "ended_at": "2026-01-25T13:15:47.78008+11:00",
+      "is_error": true,
+      "run_number": 4
     }
   ],
-  "error": "unknown error: exit code 1",
+  "error": "unknown error",
   "current_phase": {
-    "phase": 8,
-    "session_id": "db3c67f0-9888-46b8-a2b9-218785ba4dbc",
-    "started_at": "2026-01-25T04:57:04.890417+11:00"
+    "phase": 10,
+    "session_id": "7ea7efb2-592f-4990-b64b-c6e34063d8a6",
+    "started_at": "2026-01-25T13:15:53.327413+11:00"
   },
-  "run_number": 3,
+  "run_number": 5,
   "branch_name": "main"
 }
